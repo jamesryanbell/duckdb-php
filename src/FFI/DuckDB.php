@@ -593,6 +593,11 @@ class DuckDB
         return self::$ffi->duckdb_create_timestamp_ns($nanos);
     }
 
+    public function createTimestampTzNs(NativeCData $nanos): NativeCData
+    {
+        return self::$ffi->duckdb_create_timestamp_tz_ns($nanos);
+    }
+
     public function destroyValue(NativeCData $value): void
     {
         self::$ffi->duckdb_destroy_value($value);

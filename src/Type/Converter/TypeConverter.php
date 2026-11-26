@@ -170,6 +170,14 @@ class TypeConverter
      */
     public function getTimestampFromDuckDBTimestampNs(NativeCData $timestamp, bool $timezoned = false): Timestamp
     {
+        if (PHP_INT_MAX === $timestamp->nanos) {
+            return new Timestamp(infinity: 1);
+        }
+
+        if (-PHP_INT_MAX === $timestamp->nanos) {
+            return new Timestamp(infinity: -1);
+        }
+
         $datetime = new DateTime(self::UNIX_EPOCH, $timezoned ? new DateTimeZone('UTC') : null);
         $nanoseconds = $timestamp->nanos;
         $milliseconds = intval($nanoseconds / 1000000);
@@ -177,7 +185,7 @@ class TypeConverter
 
         if (strlen((string) abs($milliseconds)) >= 14) {
             // \DateTime does not support a modify string with a number > 14 digits
-            $this->modifyTimestampInBatches($timestamp, $datetime, $milliseconds, 'milliseconds');
+            $this->modifyTimestampInBatches($datetime, $milliseconds, 'milliseconds');
         } else {
             $datetime->modify(sprintf('%+d milliseconds', $milliseconds));
         }

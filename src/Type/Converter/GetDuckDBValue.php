@@ -58,6 +58,7 @@ trait GetDuckDBValue
                 Type::DUCKDB_TYPE_TIMESTAMP_MS,
                 Type::DUCKDB_TYPE_TIMESTAMP_TZ => $this->createFromTimestamp($value),
                 Type::DUCKDB_TYPE_TIMESTAMP_NS => $this->createFromTimestampNs($value),
+                Type::DUCKDB_TYPE_TIMESTAMP_TZ_NS => $this->createFromTimestampTzNs($value),
                 Type::DUCKDB_TYPE_INTERVAL => $this->createFromInterval($value),
                 Type::DUCKDB_TYPE_HUGEINT => $this->createFromHugeInt($value),
                 Type::DUCKDB_TYPE_UHUGEINT => $this->createFromUhugeInt($value),
@@ -155,6 +156,21 @@ trait GetDuckDBValue
         $nanos->nanos = $nanos->nanos + $value->getTime()->getReminderNanoSeconds();
 
         return $this->ffi->createTimestampNs($nanos);
+    }
+
+    /**
+     * Date and time are read as UTC, matching how TIMESTAMPTZ_NS results are returned.
+     */
+    private function createFromTimestampTzNs(Timestamp $value): NativeCData
+    {
+        $date = $value->getDate();
+        $time = $value->getTime();
+        $seconds = gmmktime($time->getHours(), $time->getMinutes(), $time->getSeconds(), $date->getMonth(), $date->getDay(), $date->getYear());
+
+        $nanos = $this->ffi->new('duckdb_timestamp_ns');
+        $nanos->nanos = $seconds * 1000000000 + $time->getMicroseconds() * 1000 + $time->getReminderNanoSeconds();
+
+        return $this->ffi->createTimestampTzNs($nanos);
     }
 
     private function createFromInterval(Interval $interval): NativeCData

@@ -115,7 +115,7 @@ mkdir ~/my-custom-dir
 
 Download C library, for example, for osx:
 ```shell
-curl -s -L https://github.com/duckdb/duckdb/releases/download/v2.0.0/duckdb-shared-libs-osx-universal.tar.gz -o /tmp/duckdb.tar.gz && tar -xzf /tmp/duckdb.tar.gz && rm /tmp/duckdb.tar.gz
+curl -s -L https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-shared-libs-osx-universal.tar.gz -o /tmp/duckdb.tar.gz && tar -xzf /tmp/duckdb.tar.gz && rm /tmp/duckdb.tar.gz
 ```
 
 Copy the library binary file:

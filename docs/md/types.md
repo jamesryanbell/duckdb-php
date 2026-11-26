@@ -43,4 +43,4 @@ From version 1.2.0 on the library supports the DuckDB types in this table, inclu
 | DUCKDB_TYPE_BIGNUM       | BIGNUM       | string                               |
 | DUCKDB_TYPE_SQLNULL      | NULL         | null                                 |
 
-SQL `TUPLE` values are returned as lists. `VARIANT` is recognized and not decoded.
+SQL `TUPLE` values are returned as lists. `VARIANT` columns cannot be read through the C API: cast them in SQL (`col::VARCHAR` or `col::JSON`).

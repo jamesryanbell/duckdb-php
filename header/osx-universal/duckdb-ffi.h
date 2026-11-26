@@ -1542,6 +1542,8 @@ typedef void (*duckdb_copy_function_global_init_t)(duckdb_copy_function_global_i
 /*!
  * Re-compose a `duckdb_date` from year, month and date (`duckdb_date_struct`).
  *
+ * If the year, month and day do not form a valid date the result will be 0.
+ *
  * history:
  * - stable: v0.2.9
  *
@@ -1635,6 +1637,8 @@ typedef void (*duckdb_copy_function_global_init_t)(duckdb_copy_function_global_i
 
 /*!
  * Re-compose a `duckdb_timestamp` from a duckdb_timestamp_struct.
+ *
+ * If the date is not valid or the timestamp is out of range the result will be 0.
  *
  * history:
  * - stable: v0.2.9

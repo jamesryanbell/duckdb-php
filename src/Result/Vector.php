@@ -39,8 +39,12 @@ class Vector
             return;
         }
 
+        if (TypeC::DUCKDB_TYPE_VARIANT === $this->type) {
+            // The C API does not expose VARIANT vector contents.
+            throw new UnsupportedTypeException(sprintf('VARIANT column %s cannot be read; cast it in SQL, e.g. col::VARCHAR or col::JSON', $this->name ?? ''));
+        }
+
         if (in_array($this->type, [
-            TypeC::DUCKDB_TYPE_VARIANT,
             TypeC::DUCKDB_TYPE_STRING_LITERAL,
             TypeC::DUCKDB_TYPE_INTEGER_LITERAL,
         ], true)) {

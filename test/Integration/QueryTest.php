@@ -382,6 +382,25 @@ class QueryTest extends TestCase
         $this->assertEquals($expectedValues, $row);
     }
 
+    #[Group('timestamp')]
+    public function testNanosecondTimestampInfinity(): void
+    {
+        $result = $this->db->query("SELECT TIMESTAMP_NS 'infinity', TIMESTAMP_NS '-infinity', TIMESTAMPTZ_NS 'infinity', TIMESTAMPTZ_NS '-infinity';");
+
+        $this->assertEquals(
+            [new Timestamp(infinity: 1), new Timestamp(infinity: -1), new Timestamp(infinity: 1), new Timestamp(infinity: -1)],
+            $result->rows()->current(),
+        );
+    }
+
+    public function testVariantColumnSuggestsCast(): void
+    {
+        $this->expectException(\Saturio\DuckDB\Exception\UnsupportedTypeException::class);
+        $this->expectExceptionMessage('col::VARCHAR');
+
+        $this->db->query('SELECT 1::VARIANT AS v;')->rows()->current();
+    }
+
     #[Group('primitives')]
     #[Group('timestamp')]
     public function testTimestampTzNsSelect(): void
