@@ -393,6 +393,22 @@ class QueryTest extends TestCase
         );
     }
 
+    public function testListsWithNullRowsAcrossQueries(): void
+    {
+        // Entries of NULL lists are uninitialised; reading them used to crash once memory was reused.
+        $this->db->query('CREATE TABLE t AS SELECT * FROM test_all_types()');
+
+        for ($i = 0; $i < 3; ++$i) {
+            $this->db->query('SELECT large_enum FROM t')->rows()->current();
+            $rows = iterator_to_array($this->db->query('SELECT int_array, map FROM t')->rows());
+
+            $this->assertEquals([[[], []], [[42, 999, null, null, -42], ['key1' => '🦆🦆🦆🦆🦆🦆', 'key2' => 'goose']], [[], []]], $rows);
+        }
+
+        $rows = iterator_to_array($this->db->query('SELECT * FROM (VALUES ([1, 2]), (NULL), ([3]), ([])) v(l)')->rows());
+        $this->assertEquals([[[1, 2]], [[]], [[3]], [[]]], $rows);
+    }
+
     public function testVariantColumnSuggestsCast(): void
     {
         $this->expectException(\Saturio\DuckDB\Exception\UnsupportedTypeException::class);

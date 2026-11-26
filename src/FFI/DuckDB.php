@@ -412,6 +412,11 @@ class DuckDB
         return self::$ffi->duckdb_list_vector_get_child($list);
     }
 
+    public function listVectorGetSize(NativeCData $list): int
+    {
+        return self::$ffi->duckdb_list_vector_get_size($list);
+    }
+
     public function getListChild(NativeCData $list, int $index): NativeCData
     {
         return self::$ffi->duckdb_get_list_child($list, $index);
