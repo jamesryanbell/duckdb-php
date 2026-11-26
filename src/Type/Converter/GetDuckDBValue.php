@@ -73,9 +73,6 @@ trait GetDuckDBValue
         }
     }
 
-    /**
-     * @throws UnsupportedTypeException
-     */
     private function getInferredType(string|bool|int|float|Date|Time|Timestamp|UUID|Blob|null $value): Type
     {
         if (is_bool($value)) {
@@ -96,12 +93,9 @@ trait GetDuckDBValue
             return Type::DUCKDB_TYPE_UUID;
         } elseif (is_a($value, Blob::class)) {
             return Type::DUCKDB_TYPE_BLOB;
-        } elseif (is_null($value)) {
-            return Type::DUCKDB_TYPE_SQLNULL;
         }
 
-        $type = gettype($value);
-        throw new UnsupportedTypeException("Couldn't get inferred type: {$type}");
+        return Type::DUCKDB_TYPE_SQLNULL;
     }
 
     private function createFromScalar(

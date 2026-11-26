@@ -88,7 +88,7 @@ class Vector
      * @throws DateMalformedStringException
      * @throws InvalidTimeException
      */
-    public function getDataGenerator(): iterable
+    public function getDataGenerator(): \Generator
     {
         if ($this->isNestedType()) {
             for ($rowIndex = 0; $rowIndex < $this->rows; ++$rowIndex) {
